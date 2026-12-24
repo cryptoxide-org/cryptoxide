@@ -1,6 +1,12 @@
-# Unreleased
+# 0.6.10
 
+* add kmac (KECCAK MAC)
+* add support for SHA3 in hmac
 * aes-ctr: add implementation using 128bits counters and 96bits nonce + 32bits counter
+* chacha: Fix issue with 128 bits key in unoptimised reference implementation missing 3/4 of the key.
+* zeroing: use volatile write / barrier
+* constant-time: tighten the code to prevent possible optimisations
+* base16: remove unnecessary padded functions
 
 # 0.6.9
 
