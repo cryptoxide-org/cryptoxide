@@ -61,6 +61,9 @@ extern crate std;
 #[cfg(feature = "aes")]
 pub mod aes;
 
+#[cfg(feature = "aes-ctr")]
+pub mod aes_ctr;
+
 #[cfg(feature = "aes-gcm")]
 pub mod aes_gcm;
 

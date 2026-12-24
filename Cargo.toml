@@ -22,6 +22,7 @@ doctest = false
 [features]
 default = [
     "aes",
+    "aes-ctr",
     "aes-gcm",
     "argon2",
     "blake2",
@@ -46,6 +47,7 @@ default = [
     "slhdsa"
 ]
 aes = []
+aes-ctr = ["aes"]
 aes-gcm = ["aes"]
 blake2 = []
 blake3 = []

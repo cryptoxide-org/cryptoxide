@@ -141,7 +141,12 @@ pub fn read_u32_be(input: &[u8]) -> u32 {
 */
 
 /// XOR a keystream in a buffer
-#[cfg(any(feature = "chacha", feature = "salsa"))]
+#[cfg(any(
+    feature = "aes-ctr",
+    feature = "aes-gcm",
+    feature = "chacha",
+    feature = "salsa"
+))]
 pub fn xor_keystream_mut(buf: &mut [u8], keystream: &[u8]) {
     assert!(buf.len() <= keystream.len());
     for (d, k) in buf.iter_mut().zip(keystream.iter()) {
@@ -162,6 +167,7 @@ pub fn xor_array64_mut<const N: usize>(lhs: &mut [u64; N], rhs: &[u64; N]) {
 /// Zero all bytes in `dst` using volatile writes so the compiler cannot
 /// optimize away the wipe via dead-store elimination.
 #[cfg(any(
+    feature = "aes-ctr",
     feature = "blake2",
     feature = "hmac",
     feature = "poly1305",
