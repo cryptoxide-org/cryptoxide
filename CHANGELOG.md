@@ -1,3 +1,7 @@
+# Unreleased
+
+* aes-ctr: add implementation using 128bits counters and 96bits nonce + 32bits counter
+
 # 0.6.9
 
 * add XChaCha20Poly1305 (draft-irtf-cfrg-xchacha), with the one-shot interface `chacha20poly1305::XChaCha20Poly1305`
